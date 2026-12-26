@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchemaFlow — PDC21_schemaflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app" class="sf-shell">
+    <header class="sf-header">
+      <div class="sf-header-left">
+        <a href="#/" class="sf-brand">
+          <span class="sf-brand-mark" aria-hidden="true"></span>
+          <span>SchemaFlow</span>
+          <span class="sf-tag">PDC21</span>
+        </a>
+        <nav class="sf-nav" aria-label="Primary">
+          <a href="#/" data-route="/" class="sf-nav-link">Overview</a>
+          <a href="#/studio" data-route="/studio" class="sf-nav-link">ER Studio</a>
+          <a href="#/migrations" data-route="/migrations" class="sf-nav-link">Migrations &amp; Diff</a>
+          <a href="#/versions" data-route="/versions" class="sf-nav-link">Versions</a>
+        </nav>
+      </div>
+      <div class="sf-header-right" id="headerAuthSlot"></div>
+    </header>
+
+    <div class="sf-subbar">
+      <span id="dbStatusText" class="sf-mono sf-muted">Checking database...</span>
+      <span id="activeProjectLabel" class="sf-muted">No project selected</span>
+    </div>
+
+    <main id="viewRoot" class="sf-main"></main>
+
+    <footer class="sf-footer">
+      <div class="sf-footer-inner">
+        <div>
+          <strong>PDC21_schemaflow</strong>
+          <span class="sf-muted"> — Visual ER modeling, safe SQL diffs &amp; Neon PostgreSQL versioning.</span>
+        </div>
+        <div class="sf-footer-links">
+          <a href="#/">Overview</a>
+          <a href="#/studio">Studio</a>
+          <a href="#/migrations">Migrations</a>
+          <a href="#/versions">Versions</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toastStack" class="sf-toast-stack" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

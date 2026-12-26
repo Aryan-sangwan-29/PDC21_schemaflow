@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS sf_users (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS sf_projects (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES sf_users(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  description TEXT DEFAULT '',
+  dialect TEXT NOT NULL DEFAULT 'postgresql',
+  schema_json JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS sf_versions (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES sf_projects(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES sf_users(id) ON DELETE CASCADE,
+  version_number INT NOT NULL,
+  label TEXT NOT NULL,
+  schema_json JSONB NOT NULL,
+  migration_sql TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
